@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Y4NGZBoiledOne/Y4NGZBoiledOne.csproj" />
+    <Project Path="src/Y4NGZLocust/Y4NGZLocust.csproj" />
+    <Project Path="src/Y4NGZAnklager/Y4NGZAnklager.csproj" />
+  </Folder>
+</Solution>

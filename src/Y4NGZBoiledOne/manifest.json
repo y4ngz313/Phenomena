@@ -1,0 +1,10 @@
+{
+  "name": "Y4NGZBoiledOne",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/y4ngz313/Phenomena",
+  "description": "Adds The Boiled One, a tall scalded apparition that stalks one worker through a four-stage haunting, crimson locked-room nightmares, and sudden execution.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "TeamXiaolan-DawnLib-0.9.25"
+  ]
+}

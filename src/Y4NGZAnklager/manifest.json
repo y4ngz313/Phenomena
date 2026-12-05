@@ -1,0 +1,10 @@
+{
+  "name": "Y4NGZAnklager",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/y4ngz313/Phenomena",
+  "description": "Adds the Anklager, a tall robed watcher that judges whoever harms the innocent in its sight and burns the guilty down with light.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "TeamXiaolan-DawnLib-0.9.25"
+  ]
+}

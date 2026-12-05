@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Y4NGZLocust</AssemblyName>
+    <RootNamespace>Y4NGZLocust</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Unity editor scripts are authored here but never compiled into the plugin. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Editor\**;unity\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- Shared compile references and Release deployment live in Directory.Build.props/targets. -->
+  <PropertyGroup>
+    <ThunderstorePackage>Phenomena</ThunderstorePackage>
+    <BundleFileName>y4ngzlocust.bundle</BundleFileName>
+    <!-- The bundle carries no plugin script, so Unity never needs this DLL. -->
+    <CopyToUnityPlugins>false</CopyToUnityPlugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Broadcast: the vent-pick patch and the TV placement through Y4NGZCore. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <!-- The shared round-reset patch class; outside the src\Shared glob because it needs 0Harmony. -->
+    <Compile Include="..\Shared\Harmony\RoundResetPatches.cs" Link="Shared\RoundResetPatches.cs" />
+    <Reference Include="Y4NGZCore">
+      <HintPath>$(Y4NGZCorePath)</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <Reference Include="DunGen">
+      <HintPath>$(GameManagedDir)\DunGen.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <!-- The Interact prompt shows the player's bound key; the Unity half of Shared\ActionBindingLabel.cs. -->
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameManagedDir)\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <Compile Include="..\Shared\InputSystem\LocalActionLabel.cs" Link="Shared\LocalActionLabel.cs" />
+  </ItemGroup>
+
+</Project>

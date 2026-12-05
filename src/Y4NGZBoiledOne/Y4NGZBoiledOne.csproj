@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Y4NGZBoiledOne</AssemblyName>
+    <RootNamespace>Y4NGZBoiledOne</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Unity editor scripts are authored here but never compiled into the plugin. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Editor\**;unity\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- Shared compile references and Release deployment live in Directory.Build.props/targets. -->
+  <PropertyGroup>
+    <ThunderstorePackage>Phenomena</ThunderstorePackage>
+    <BundleFileName>y4ngzboiledone.bundle</BundleFileName>
+    <BundleFallbackPath>C:\Lethal Company Modding\Monsters\Assets\BoiledOne\Bundle\y4ngzboiledone.bundle</BundleFallbackPath>
+    <!-- The bundle carries no plugin script, so Unity never needs this DLL. -->
+    <CopyToUnityPlugins>false</CopyToUnityPlugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The round-reset patch and the private EnemyAI field the snapshot writes. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <!-- The shared round-reset patch class; outside the src\Shared glob because it needs 0Harmony. -->
+    <Compile Include="..\Shared\Harmony\RoundResetPatches.cs" Link="Shared\RoundResetPatches.cs" />
+    <!-- Round-cached DunGen tile and doorway topology for lockable room detection. -->
+    <Reference Include="DunGen">
+      <HintPath>$(GameManagedDir)\DunGen.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <!-- The haunted player's screen: HUD overlays and an own HDRP colour volume. -->
+    <Reference Include="Unity.RenderPipelines.Core.Runtime">
+      <HintPath>$(GameManagedDir)\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.HighDefinition.Runtime">
+      <HintPath>$(GameManagedDir)\Unity.RenderPipelines.HighDefinition.Runtime.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vanilla's private EnemyAI yaw fields; outside the src\Shared glob because it needs 0Harmony. -->
+    <Compile Include="..\Shared\Harmony\VanillaEnemyYaw.cs" Link="Shared\VanillaEnemyYaw.cs" />
+  </ItemGroup>
+</Project>
